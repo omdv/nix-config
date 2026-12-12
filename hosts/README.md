@@ -112,11 +112,11 @@ Unkernel supplies the kernel and initial mounts. The guest has no network,
 personal secrets, or persistent disk. Its systemd services require successful
 Home Manager activation before opening the `om` terminal.
 
-The pinned runtime is `unkernel@0.2.0-261124-c08e977`. Before the rename,
-real NixOS stage-2 activation, systemd 260.5, integrated Home Manager activation
-and an `om` shell were observed under Node and Chromium 157. The renamed guest
-has not been rebuilt or boot-tested; it remains experimental, not a native-kernel
-VM or a security boundary for hostile code.
+The pinned runtime is `unkernel@0.3.0-261211-8c60aa6`. Local Node and
+Brave 159 checks reached systemd and Home Manager readiness; the browser
+terminal executed a command and fresh restart returned to ready. The guest
+remains experimental, not a native-kernel VM or a security boundary for hostile
+code.
 
 The bootstrap supplies `/dev/fd` and standard-stream links normally created by
 NixOS stage 1. `register-nix-paths.service` seeds the ephemeral Nix database and
@@ -134,7 +134,7 @@ Build the complete emulator bundle, including its root image, without activating
 nix build --no-link path:.#packages.aarch64-linux.emulator
 ```
 
-The pre-rename image was **3,123,822,592 bytes (2.91 GiB)**. It carries the full selected
+The current image is **3,126,833,152 bytes (2.91 GiB)**. It carries the full selected
 closure, but the browser reads it using HTTP ranges instead of requiring a
 single multi-gigabyte download before boot. Image size is not browser RAM usage.
 Builds require an ARM builder or configured aarch64 emulation on x86.

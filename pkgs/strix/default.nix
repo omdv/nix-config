@@ -6,7 +6,7 @@
   zlib,
 }: let
   pname = "strix";
-  version = "1.7.1";
+  version = "1.8.1";
   target = "linux-x86_64";
   archiveName = "${pname}-${version}-${target}";
 in
@@ -15,7 +15,7 @@ in
 
     src = fetchurl {
       url = "https://github.com/usestrix/strix/releases/download/v${version}/${archiveName}.tar.gz";
-      hash = "sha256-yOg2JRV4uqIor+nmX0qQHvauERbERPjwpn9654mMSA8=";
+      hash = "sha256-IrooHAjtEhkVVYlv2qg0d7ZTBiMDmzy7yPjpVLfGsrw=";
     };
 
     sourceRoot = ".";

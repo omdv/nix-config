@@ -22,7 +22,7 @@
     getFrom
     # https://www.pling.com/browse?cat=107&ord=latest
     # nix-prefetch-url --unpack and then nix hash to-sri --type sha256 <hash>
-    "https://gitlab.com/-/project/6703061/uploads/0a4231d25cdd465b9441f7c64e11f33e/Hackneyed-Dark-0.9.2-right-handed.tar.bz2"
-    "sha256-8IUQbze5Cuyx84p/m6V4KZgwfjgpYXr0UfLlok/Oszs="
+    "https://gitlab.com/-/project/6703061/uploads/71144f0c1abaed7824804bf23bad0a88/Hackneyed-Dark-0.9.3-right-handed.tar.bz2"
+    "sha256-+QSzSzKQS9IQT3tQ9tG0of34tUnrBMJzxgb/zggqYJk="
     "Hackneyed";
 }

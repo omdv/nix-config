@@ -16,8 +16,8 @@
       src = pkgs.fetchFromGitHub {
         owner = "nana-4";
         repo = "materia-theme";
-        rev = "76cac96ca7fe45dc9e5b9822b0fbb5f4cad47984";
-        sha256 = "sha256-0eCAfm/MWXv6BbCl2vbVbvgv8DiUH09TAUhoKq7Ow0k=";
+        rev = "d7f59a37ef51f893c28b55dc344146e04b2cd52c";
+        hash = "sha256-PnpFAmKEpfg3wBwShLYviZybWQQltcw7fpsQkTUZtww=";
       };
       buildInputs = [
         pkgs.sassc

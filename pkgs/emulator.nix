@@ -4,10 +4,10 @@
   nixpkgsPath,
 }: let
   system = nixosConfig.system.build.toplevel;
-  runtimeVersion = "0.2.0-261124-c08e977";
+  runtimeVersion = "0.3.0-261211-8c60aa6";
   runtimeSource = pkgs.fetchurl {
     url = "https://registry.npmjs.org/unkernel/-/unkernel-${runtimeVersion}.tgz";
-    hash = "sha256-BLDBUCv5sVpjxKWarqfJ4KMcQkHnnmgjWzZ/f3TP2IM=";
+    hash = "sha512-jT9F0JIsmmdXmi2217tgIWDaE5HtquEUkrlj8mhFLBdKhTqlXebkZUqVgoavG6YUThvKMOQB9dnZreEOrpn+8g==";
   };
   runtime =
     pkgs.runCommand "unkernel-${runtimeVersion}" {
@@ -30,12 +30,12 @@
   };
 
   terminalSource = pkgs.fetchurl {
-    url = "https://registry.npmjs.org/@xterm/xterm/-/xterm-5.5.0.tgz";
-    hash = "sha512-hqJHYaQb5OptNunnyAnkHyM8aCjZ1MEIDTQu1iIbbTD/xops91NB5yq1ZK/dC2JDbVWtF23zUtl9JE2NqwT87A==";
+    url = "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz";
+    hash = "sha512-TQwDdQGtwwDt+2cgKDLn0IRaSxYu1tSUjgKarSDkUM0ZNiSRXFpjxEsvc/Zgc5kq5omJ+V0a8/kIM2WD3sMOYg==";
   };
   fitSource = pkgs.fetchurl {
-    url = "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.10.0.tgz";
-    hash = "sha512-UFYkDm4HUahf2lnEyHvio51TNGiLK66mqP2JoATy7hRZeXaGMRDr00JiSF7m63vR5WKATF605yEggJKsw0JpMQ==";
+    url = "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz";
+    hash = "sha512-jYcgT6xtVYhnhgxh3QgYDnnNMYTcf8ElbxxFzX0IZo+vabQqSPAjC3c1wJrKB5E19VwQei89QCiZZP86DCPF7g==";
   };
 
   manifestScript = pkgs.writeText "emulator-manifest.mjs" ''

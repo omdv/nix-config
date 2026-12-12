@@ -29,8 +29,8 @@ in {
         src = pkgs.fetchFromGitHub {
           owner = "PatrickF1";
           repo = "fzf.fish";
-          rev = "v10.3";
-          sha256 = "sha256-T8KYLA/r/gOKvAivKRoeqIwE2pINlxFQtZJHpOy9GMM=";
+          rev = "v11.0";
+          hash = "sha256-H7HgYT+okuVXo2SinrSs+hxAKCn4Q4su7oMbebKd/7s=";
         };
       }
     ];
@@ -151,7 +151,7 @@ in {
 
 
       # fzf.fish and settings
-      fzf_configure_bindings --git_status=\eg --variables=\cv --directory=\cf --git_log=\cl --processes=\ct
+      fzf_configure_bindings --git_status=alt-g --variables=ctrl-v --directory=ctrl-f --git_log=ctrl-l --processes=ctrl-t
       set -gx fzf_fd_opts --hidden --no-ignore --exclude=.git --max-depth 5
       set -gx fzf_preview_dir_cmd eza --tree --level=2 --color=always
       set -gx fzf_diff_highlighter diff-so-fancy

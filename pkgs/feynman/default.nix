@@ -5,16 +5,16 @@
   patchelf,
 }: let
   pname = "feynman";
-  version = "0.5.65";
+  version = "0.5.82";
 
   sources = {
     x86_64-linux = {
       url = "https://github.com/Companion-Inc/feynman/releases/download/v${version}/feynman-${version}-linux-x64.tar.gz";
-      hash = "sha256-uwXUcguCCWHDlNgvtlPOU3T1UM2CoZGNbAorScp6HIo=";
+      hash = "sha256-N/+NHUQyy1iyttCzLGthF1MOv1WnNXo1qqTqc2Uk3Wo=";
     };
     aarch64-linux = {
       url = "https://github.com/Companion-Inc/feynman/releases/download/v${version}/feynman-${version}-linux-arm64.tar.gz";
-      hash = "sha256-7jLbLoV3/bQpbb1Srn/VFy+ym3g+sZCPp09xEkcUWCc=";
+      hash = "sha256-ocEO8JqMC8aWI2qA/HQz20ZFsKo1qAaAhPlYHrZmyew=";
     };
   };
 

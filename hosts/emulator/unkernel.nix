@@ -8,7 +8,6 @@
     kernel.enable = false;
     initrd.enable = false;
     loader.grub.enable = false;
-    bootspec.enable = false;
     modprobeConfig.enable = false;
   };
   fileSystems."/" = {

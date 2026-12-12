@@ -1,9 +1,9 @@
 {pkgs, ...}: let
   pname = "AnotherRedisDesktopManager";
-  version = "1.7.1";
+  version = "1.7.6";
   ardmAppImage = pkgs.fetchurl {
-    url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.1/Another-Redis-Desktop-Manager-linux-1.7.1-x86_64.AppImage";
-    sha256 = "sha256-XuS4jsbhUproYUE2tncT43R6ErYB9WTg6d7s16OOxFQ=";
+    url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage";
+    hash = "sha256-buUcPtFL+suxhDc8YdP2EwCIRBQmodAROpWvuHOOQ08=";
     name = "${pname}-${version}.AppImage";
   };
 in {

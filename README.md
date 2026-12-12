@@ -55,6 +55,16 @@ lib/               -- mkHost, mkHome, mkSecret helpers
 | backups | restic |
 | AI agent daemon | Paseo (`hosts/common/optional/paseo.nix`) |
 
+The custom OpenSpec wrapper runs `@fission-ai/openspec` 2.4.0 with Node 22.
+OpenSpec 2 uses shared `.agents/skills/` skills and removes its old `/opsx:*`
+commands. Run `openspec update --dry-run` before updating project-generated
+skills; `openspec update` can overwrite edits in `.agents/skills/`.
+
+Strix 1.8.1 uses the framework's rootless Podman socket. A local Podman 6.2.1
+Docker API 1.44 probe verified container create, start, exec, inspect, delete
+and a read-only bind mount without running a scan. Full Strix scan compatibility
+is not established by that probe.
+
 Framework and homelab also share Borgmatic backup policy in
 `home/om/backup/mkBorgmaticBackup.nix`; host-specific files select the
 repository, source directories, and schedule. Borgmatic options are set under
@@ -81,14 +91,14 @@ sops home/om/secrets.yaml
 `emulator` is the machine identity; a web browser is its execution surface.
 The existing host, home, package and workflow paths are renamed in place,
 not duplicated alongside the former names; there are no compatibility aliases.
-The rename is not rebuilt or boot-tested: commands below describe the current
-interfaces, while recorded image-size and boot evidence predates the rename.
+The updated guest was rebuilt and booted locally; the browser terminal and
+fresh restart were exercised with the current runtime.
 
 The image contains the whole selected system and home closure. It is not a
 BusyBox shell with a few mounted packages. Unkernel is pinned in
 `pkgs/emulator.nix`; the browser loads its kernel, runtime, terminal and image
 from the same static release. A working WebAssembly JSPI implementation is
-required; Chromium 157 was used locally. Allow memory for the 2 GiB guest plus
+required; Brave 159 was used locally. Allow memory for the 2 GiB guest plus
 browser/runtime overhead. The guest is experimental, not a hostile-code
 isolation guarantee; do not enter credentials.
 
