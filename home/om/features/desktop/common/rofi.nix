@@ -7,9 +7,9 @@
 in {
   programs.rofi = {
     enable = true;
-    terminal = lib.getExe config.programs.kitty.package;
+    settings.terminal = lib.getExe config.programs.kitty.package;
     theme = "${config.xdg.configHome}/rofi/theme.rasi";
-    font = "${config.fontProfiles.monospace.family} 16";
+    settings.font = "${config.fontProfiles.monospace.family} 16";
   };
 
   xdg.configFile."rofi/theme.rasi".source = ./rofi-theme.rasi;

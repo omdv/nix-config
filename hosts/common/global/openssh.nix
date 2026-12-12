@@ -1,11 +1,10 @@
 {
-  outputs,
   lib,
   config,
   pkgs,
   ...
 }: let
-  hosts = lib.attrNames outputs.nixosConfigurations;
+  hosts = ["framework" "homelab"];
 in {
   services.openssh = {
     enable = true;

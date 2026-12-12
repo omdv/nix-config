@@ -40,6 +40,7 @@ hosts/
 - Full development toolchain
 - Gaming support (Steam)
 - TP-Link TL-WN722N v1 monitor-mode and packet-injection support
+- Mullvad VPN daemon and graphical client
 - Backup automation
 
 **Build:**
@@ -175,6 +176,10 @@ Modules explicitly imported by the native hosts:
 - `sops.nix` - SOPS secrets integration
 - `nix-ld.nix` - Dynamic linking for non-NixOS binaries
 - `nix-index.nix` - Command-not-found integration
+
+`openssh.nix` pins the public host keys for framework and homelab. The disposable
+emulator is not an SSH known host; add new native hosts and their public keys
+explicitly to that module.
 
 ### `common/optional/`
 

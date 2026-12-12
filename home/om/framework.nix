@@ -23,7 +23,6 @@
     ./features/optional/telegram.nix
     ./features/optional/torrent.nix
     ./features/optional/zathura.nix
-    ./features/optional/zotero.nix
 
     ./features/gaming
 

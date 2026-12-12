@@ -138,8 +138,8 @@ Single-purpose tools imported selectively:
 - `telegram.nix` - Telegram
 - `torrent.nix` - Transmission BitTorrent
 - `zathura.nix` - PDF viewer
-- `zotero.nix` - Reference manager
-- And more (13 total)
+- `zotero.nix` - Reference manager (not currently imported)
+- And more
 
 **Pattern:** No `default.nix` - import directly in `framework.nix`
 

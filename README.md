@@ -55,6 +55,11 @@ lib/               -- mkHost, mkHome, mkSecret helpers
 | backups | restic |
 | AI agent daemon | Paseo (`hosts/common/optional/paseo.nix`) |
 
+Framework and homelab also share Borgmatic backup policy in
+`home/om/backup/mkBorgmaticBackup.nix`; host-specific files select the
+repository, source directories, and schedule. Borgmatic options are set under
+`programs.borgmatic.backups.borgbase.settings`.
+
 ## Commands
 
 ```bash
