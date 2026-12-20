@@ -106,6 +106,4 @@ in rec {
       "Xcursor/theme" = config.home.pointerCursor.name;
     };
   };
-
-  xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
 }
