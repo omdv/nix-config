@@ -139,6 +139,16 @@ in {
         timeout = 2;
         frame_color = "#${colors.base03}";
       };
+
+      # Explicit clicks request snapshots, even during fullscreen use.
+      polybar_details = {
+        appname = "polybar-details";
+        history_ignore = true;
+        fullscreen = "show";
+        timeout = 12;
+        icon_position = "off";
+        format = "<b>%s</b>\\n<span font_family='${config.fontProfiles.regular.family}'>%b</span>";
+      };
     };
   };
 }

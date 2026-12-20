@@ -4,6 +4,7 @@
   config,
   ...
 }: let
+  statusTools = import ./status-tools.nix {inherit pkgs lib config;};
   mapStrings = f: xs: lib.map (x: f x) xs;
   commonDeps = with pkgs; [coreutils gnugrep];
   mkScriptFromFile = {
@@ -54,11 +55,7 @@ in {
             args = ["${config.fontProfiles.monospace.family} 16"];
           }}";
           # wifi control
-          "${mod}+n" = "exec ${mkScriptFromFile {
-            deps = [pkgs.networkmanager pkgs.iw];
-            scriptFile = ./scripts/wifi-menu.sh;
-            args = ["${config.fontProfiles.monospace.family} 16"];
-          }}";
+          "${mod}+n" = "exec ${statusTools.wifiMenuCommand}";
           # keybinding cheatsheet
           "${mod}+F1" = "exec ${mkScriptFromFile {
             deps = [pkgs.imagemagick pkgs.feh pkgs.xdpyinfo];

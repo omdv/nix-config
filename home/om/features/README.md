@@ -65,6 +65,17 @@ Full i3 desktop environment:
 
 **Sub-modules:** 5 files (keybindings, picom, polybar, dunst, + rofi from common)
 
+#### Polybar status and controls
+
+- **Battery:** capacity and raw percentage; a subtle charging indicator animates only while charging below full capacity. The indicator is green while charging and orange while discharging. Below 20%, it is red while discharging; while charging, the battery icon is red and the percentage remains green. Left-click prioritizes status, AC, charge, approximate time to the charging target or empty, and battery-side power, followed by supported health/cycle/charge-limit readings. Missing hardware data is shown as unavailable or omitted, not guessed.
+- **Battery warnings:** while discharging, notify once at 20% and once at 10% (or below). Checks run roughly once a minute during the graphical session, with no resident battery worker. Brief charging or percentage fluctuations do not repeat warnings; recovery to at least 25% re-arms them. Critical warnings replace earlier low warnings and remain until dismissed; normal warnings retain fullscreen deferral. Warnings stay separate from click-triggered detail cards.
+- **Wi-Fi:** signal strength and the connected network name for the primary managed interface. Long names are shortened in the bar; formatting-like sequences are displayed harmlessly. Left-click shows the full, unchanged network name, addresses, signal in dBm, band/frequency, and negotiated link rates—not an Internet speed test.
+- **Wi-Fi controls:** right-click the Wi-Fi indicator or press **Mod+n** for the same menu. Opening or canceling it does not rescan or change connectivity. Connection actions target the primary interface; explicitly labeled radio on/off actions affect **all Wi-Fi adapters**, as NetworkManager requires.
+- **Detail cards:** click-triggered snapshots, not hover tooltips or live dashboards. Repeating a click replaces that card without adding notification history. Click to dismiss; explicit requests are shown even during fullscreen use.
+- **Layout:** original fonts, module font assignments, and CPU/RAM/temperature and horizontal battery icons, with compact unpadded values and closely spaced system metrics. CPU, RAM, and temperature remain native monitors; the memory warning means high **used** memory. Bar width is unchanged; total height is 46 pixels including borders.
+
+The primary wireless interface is declared once in `desktop/i3wm/status-tools.nix`; update it there if the onboard interface is renamed. Battery estimates depend on firmware readings and vary with workload. No additional widget daemon, background scans, or connectivity probes are used.
+
 ### `desktop/gnome/` - GNOME Desktop
 
 **Import:** `./features/desktop/gnome`

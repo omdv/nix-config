@@ -1,0 +1,19 @@
+--- a/src/modules/network.cpp
++++ b/src/modules/network.cpp
+@@ -164,7 +164,15 @@ namespace modules {
+       if (m_wired) {
+         label->replace_token("%linkspeed%", m_wired->linkspeed());
+       } else if (m_wireless) {
+-        label->replace_token("%essid%", m_wireless->essid());
++        auto essid = m_wireless->essid();
++        // Network names are data, never Polybar formatting or click actions.
++        // A separating space preserves the characters without opening a tag.
++        size_t pos = 0;
++        while ((pos = essid.find("%{", pos)) != string::npos) {
++          essid.insert(pos + 1, 1, ' ');
++          pos += 3;
++        }
++        label->replace_token("%essid%", essid);
+         label->replace_token("%signal%", to_string(m_signal));
+         label->replace_token("%quality%", to_string(m_quality));
+       }
