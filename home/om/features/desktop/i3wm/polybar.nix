@@ -63,9 +63,10 @@ in {
         module-margin-left = 0;
         module-margin-right = 0;
 
-        font-0 = "${config.fontProfiles.regular.family}:size=14;4";
+        font-0 = "Fira Sans Condensed:size=16;4";
         font-1 = "${config.fontProfiles.icons.family}:size=24;4";
         font-2 = "${config.fontProfiles.icons.family}:size=16;4";
+        font-3 = "Condensed Metrics:size=16;4";
       };
       "bar/top" = {
         "inherit" = "bar/root";
@@ -73,7 +74,7 @@ in {
         offset-y = 0;
         modules-left = "i3";
         modules-center = "date";
-        modules-right = "email cpu mem temp systemd xkeyboard audio headscale wlan battery tray";
+        modules-right = "email cpu mem temp systemd audio xkeyboard headscale wlan battery tray";
       };
       "module/tray" = {
         type = "internal/tray";
@@ -99,8 +100,8 @@ in {
         format-warn-foreground = colors.base08;
         format-warn-padding = "2px";
         label-font = 1;
-        label = "%{T3} %{T-}%percentage%%";
-        label-warn = "%{T3} %{T-}%percentage%%";
+        label = "%{T4}%percentage:3%%{T-}% %{T3}%{T-}";
+        label-warn = "%{T4}%percentage:3%%{T-}% %{T3}%{T-}";
       };
       "module/mem" = {
         type = "internal/memory";
@@ -112,8 +113,8 @@ in {
         format-warn-foreground = colors.base08;
         format-warn-padding = "2px";
         label-font = 1;
-        label = "%{T3} %{T-}%percentage_used%%";
-        label-warn = "%{T3} %{T-}%percentage_used%%";
+        label = "%{T4}%percentage_used:3%%{T-}% %{T3}%{T-}";
+        label-warn = "%{T4}%percentage_used:3%%{T-}% %{T3}%{T-}";
       };
       "module/temp" = {
         type = "internal/temperature";
@@ -126,8 +127,8 @@ in {
         format-warn = "<label-warn>";
         format-warn-foreground = colors.base08;
         format-warn-padding = "2px";
-        label = "%{T3}%{T-} %temperature-c%°C";
-        label-warn = "%{T3}%{T-} %temperature-c%°C";
+        label = "%{T4}%temperature-c:3%%{T-}°C %{T3}%{T-}";
+        label-warn = "%{T4}%temperature-c:3%%{T-}°C %{T3}%{T-}";
       };
       "module/system" = {
         type = "custom/script";
@@ -183,9 +184,9 @@ in {
         format-disconnected-padding = "8px";
         # The package patch prevents SSIDs from introducing formatting or actions.
         label-connected = "%essid:0:20:…%";
-        label-connected-font = 3;
-        label-disconnected = "󰖪 Wi-Fi";
-        label-disconnected-font = 3;
+        label-connected-font = 1;
+        label-disconnected = "%{T3}󰖪%{T-} Wi-Fi";
+        label-disconnected-font = 1;
         label-disconnected-foreground = colors.base04;
         ramp-signal-font = 3;
         ramp-signal-0 = "󰤟";
@@ -209,7 +210,7 @@ in {
         format = "<label>";
         format-padding = "8px";
         label = "%output%";
-        label-font = 3;
+        label-font = 1;
       };
       "module/systemd" = {
         type = "custom/script";
@@ -249,7 +250,7 @@ in {
         format = "<label>";
         format-padding = "8px";
         label = "%output%";
-        label-font = 3;
+        label-font = 1;
       };
       "module/battery" = {
         type = "internal/battery";
@@ -310,7 +311,6 @@ in {
         enable-click = true;
         pin-workspaces = true;
         fuzzy-match = true;
-        label-font = 2;
 
         ws-icon-0 = "1;󰎤";
         ws-icon-1 = "2;󰎧";
@@ -326,20 +326,25 @@ in {
         format-background = colors.base00;
 
         label-mode = "%mode%";
+        label-mode-font = 1;
         label-mode-padding = "10px";
 
         label-unfocused = "%icon%";
+        label-unfocused-font = 2;
         label-unfocused-padding = "10px";
 
         label-focused = "%icon%";
+        label-focused-font = 2;
         label-focused-padding = "10px";
         label-focused-foreground = colors.base06;
         label-focused-background = colors.base02;
 
         label-visible = "%icon%";
+        label-visible-font = 2;
         label-visible-padding = "10px";
 
         label-urgent = "%index%";
+        label-urgent-font = 1;
         label-urgent-padding = "10px";
       };
     };

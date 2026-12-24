@@ -1,6 +1,8 @@
 {pkgs, ...}: {
   imports = [../../../../../modules/home-manager/fonts.nix];
 
+  home.packages = [pkgs.condensed-metrics-font];
+
   fontProfiles = {
     enable = true;
     monospace = {
