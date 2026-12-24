@@ -68,7 +68,12 @@ in {
         offset-y = 0;
         modules-left = "i3";
         modules-center = "date";
-        modules-right = "email cpu mem temp systemd xkeyboard audio headscale wlan battery";
+        modules-right = "email cpu mem temp systemd xkeyboard audio headscale wlan battery tray";
+      };
+      "module/tray" = {
+        type = "internal/tray";
+        tray-spacing = "8px";
+        tray-padding = "2px";
       };
       "module/date" = {
         type = "internal/date";

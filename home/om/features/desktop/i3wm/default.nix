@@ -11,6 +11,7 @@ in {
     ./keybindings.nix
     ./picom.nix
     ./polybar.nix
+    ./nightlight.nix
     ./battery-alerts.nix
     ./dunst.nix
   ];
