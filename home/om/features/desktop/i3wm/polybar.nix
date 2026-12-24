@@ -37,7 +37,12 @@ in {
         nlSupport = true;
         githubSupport = false;
       }).overrideAttrs (old: {
-        patches = (old.patches or []) ++ [./polybar/literal-ssid.patch];
+        patches =
+          (old.patches or [])
+          ++ [
+            ./polybar/literal-ssid.patch
+            ./polybar/tray-offset-y.patch
+          ];
       });
     script = "polybar -q -r top &";
     config = {
@@ -74,6 +79,7 @@ in {
         type = "internal/tray";
         tray-spacing = "8px";
         tray-padding = "2px";
+        tray-offset-y = 2;
       };
       "module/date" = {
         type = "internal/date";

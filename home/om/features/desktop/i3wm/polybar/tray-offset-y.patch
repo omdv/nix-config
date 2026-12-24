@@ -1,0 +1,31 @@
+--- a/include/x11/tray_manager.hpp
++++ b/include/x11/tray_manager.hpp
+@@ -50,6 +50,8 @@ struct tray_settings {
+    */
+   unsigned padding{0U};
+
++  int offset_y{0};
++
+   /**
+    * Background color used in the client wrapper window
+    *
+--- a/src/x11/tray_manager.cpp
++++ b/src/x11/tray_manager.cpp
+@@ -54,6 +54,8 @@ void manager::setup(const config& conf, const string& section_name) {
+   auto padding = conf.get(section_name, "tray-padding", ZERO_PX_EXTENT);
+   m_opts.padding = units_utils::extent_to_pixel_nonnegative(padding, m_bar_opts.dpi_x);
+
++  m_opts.offset_y = conf.get(section_name, "tray-offset-y", 0);
++
+   auto size = conf.get(section_name, "tray-size", percentage_with_offset{66., ZERO_PX_EXTENT});
+   unsigned client_height = std::min(
+       bar_height, units_utils::percentage_with_offset_to_pixel_nonnegative(size, bar_height, m_bar_opts.dpi_y));
+@@ -469,7 +471,7 @@ unsigned manager::calculate_w() const {
+  * Calculate y position of client window to vertically center it in the inner area of the bar.
+  */
+ int manager::calculate_client_y() {
+-  return m_bar_opts.inner_area(false).y + (m_bar_opts.inner_area(false).height - m_opts.client_size.h) / 2;
++  return m_bar_opts.inner_area(false).y + (m_bar_opts.inner_area(false).height - m_opts.client_size.h) / 2 + m_opts.offset_y;
+ }
+
+ /**
