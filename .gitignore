@@ -3,6 +3,7 @@
 .pi/
 .agents/
 openspec/
+tests/
 
 .cache
 .direnv
