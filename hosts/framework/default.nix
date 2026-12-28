@@ -17,6 +17,7 @@
     ../common/optional/i3wm.nix
 
     ../common/optional/alfa.nix
+    ../common/optional/auditd.nix
     ../common/optional/containers.nix
     ../common/optional/java.nix
     ../common/optional/light.nix
