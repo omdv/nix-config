@@ -342,6 +342,19 @@ writeShellScriptBin "pi" ''
 - Run Strix only against targets you are authorized to assess. Verification MUST NOT launch a penetration test or consume model credits.
 - Update through Nix, not `strix --update`: change the version, URL, and hash in `pkgs/strix/default.nix`, then run `nix build .#strix` and re-run the Podman compatibility probe.
 
+### Network identity privacy on framework
+
+- Framework-only network privacy lives in `hosts/framework/networking.nix`; homelab is unchanged (it stays on one network).
+  - NetworkManager defaults: `main.hostname-mode=none`, `ipv4/ipv6.dhcp-send-hostname=false`, `connection.mdns=0`, `connection.llmnr=0`, `wifi.cloned-mac-address=stable`, `device.wifi.scan-rand-mac-address=true`. `connection.mdns=0`/`llmnr=0` make resolved disable mDNS/LLMNR on the Wi-Fi link (`resolvectl status wlp170s0` shows `-mDNS -LLMNR`); `hosts/framework/networking.nix` also sets framework-only `services.resolved.settings.Resolve.{MulticastDNS,LLMNR}="no"` so resolved opens no 5353/5355 sockets on framework at all. Shared `hosts/common/global/resolved.nix` and homelab stay untouched (`MulticastDNS=yes`).
+  - `wifi.cloned-mac-address=stable` derives a random-looking MAC per connection profile/SSID from `machine-id` + profile UUID: different across networks, not the hardware MAC, and the same across reconnects so DHCP keeps one lease. `random` (new MAC per activation) was tested and caused a duplicate-IP DHCP conflict on `Barcelo`; `permanent`/`preserve` expose the Intel MAC.
+  - The system hostname is never rotated. Rotating the kernel hostname broke X11 auth (`~/.Xauthority` is keyed by `framework/unix:0`), polybar's i3 module, and new terminals; it also adds no network privacy once DHCP/mDNS/LLMNR/NetBIOS are suppressed.
+  - The static hostname (`framework.x9.rs`, `/etc/hostname`) and Tailscale identity are never changed.
+  - Per-profile overrides are manual: `nmcli connection modify <name> 802-11-wireless.cloned-mac-address random` (fresh per activation), `permanent` (hardware MAC), or `stable-ssid`.
+- DNS-over-TLS / global `resolved.nix` changes were dropped: opportunistic DoT degraded to plaintext on `Barcelo` (TCP 853 blocked) and the global resolver change also affected homelab, which doesn't need it.
+- SSH: framework sets `services.openssh.openFirewall = false` in `hosts/framework/networking.nix` and accepts TCP 22 only on `tailscale0`; homelab keeps the default `openFirewall = true` LAN SSH. Use `ssh framework` over Tailscale; there is no LAN SSH on framework.
+- Samba (`hosts/common/optional/qemu.nix`, framework-only): `nmbd` disabled, `disable netbios=yes`, `smbd` bound to `lo virbr0`; no NetBIOS announcements and no SMB listener on Wi-Fi/LAN. Homelab Samba shares (`hosts/common/optional/samba.nix`) are unchanged.
+- Verify after activation: `resolvectl status` (framework global and `wlp170s0` both `-mDNS -LLMNR`), no resolved 5353/5355 sockets (only Brave's 5353), `hostname` stays `framework`, `ip link show wlp170s0` (MAC differs from permanent), `nmcli -g ipv4.dhcp-send-hostname con show <active>` (false), `systemctl is-active samba-nmbd` (inactive), `ss -tulpn | grep ':445'` (only `lo`/`virbr0`), and inbound TCP 22 blocked on Wi-Fi but reachable over Tailscale.
+
 ### Key tools configured in this repo
 
 | Tool | Config location |
