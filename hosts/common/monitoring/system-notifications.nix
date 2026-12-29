@@ -58,12 +58,17 @@
     $MESSAGE"
 
     # Send notification
-    ${pkgs.curl}/bin/curl -sf \
+    ${pkgs.curl}/bin/curl -sf -o /dev/null \
       -H "Title: [$HOSTNAME] System Alert: $PROGRAM" \
       -H "Priority: $PRIORITY" \
       -H "Tags: $TAGS" \
       -d "$BODY" \
-      "$NTFY_URL" || echo "Failed to send notification" >&2
+      "$NTFY_URL" || {
+        echo "Failed to send notification" >&2
+        if [ "''${SYSTEM_NOTIFY_FAIL_ON_ERROR:-0}" = 1 ]; then
+          exit 1
+        fi
+      }
   '';
 in {
   # Ensure curl is available for all notification scripts

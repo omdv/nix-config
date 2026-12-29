@@ -81,6 +81,40 @@ Each monitoring service has its own wrapper script that:
 
 ## Monitoring Services
 
+### Security event alerts (framework)
+
+Framework watches writes and attribute changes under `/home/om/.ssh`,
+`/home/om/.config/systemd/user`, and `/run/systemd/system`, and to
+`/etc/passwd` and `/etc/shadow`. The SSH alert filter selects
+`authorized_keys`; the directory watch permits that file to be created or
+replaced. The declarative SSH keys in `/etc/ssh/authorized_keys.d` and Nix
+store changes are not watched. Directory watches can lose coverage if the
+watched directory is replaced, and new mounts under a watched subtree need
+separate consideration. Check actual rules with `sudo auditctl -l` after
+activation. Account file replacement and watch coverage must also be checked
+on the running kernel.
+
+The journal subscriber watches failed sudo and SSH authentication, failures
+reported by systemd for `auditd.service`, `sshd.service`,
+`NetworkManager.service`, `systemd-journald.service`, and
+`systemd-logind.service`, and kernel events at priority 0–3. It reads only new
+entries. These narrow predicates are not complete privilege-use detection.
+
+Alerts include selected bounded category, target, available numeric actor and
+time; raw records, command arguments and file contents are not sent. The
+existing ntfy topic receives the summaries. The desktop service requires an
+active graphical session. Repeated equivalent events are coalesced for 30
+seconds; the delivery queue holds at most 128 alerts and the deduplication
+table at most 1024 keys. A delivery failure or overflow is logged rather than
+blocking auditd or retaining an unbounded backlog. During early boot, before
+the delivery service starts, dispatcher events can be dropped; auditd still
+records them.
+
+Inspect failures using `journalctl -u security-event-alerts -u
+security-event-journal` and `journalctl --user -u security-event-desktop`.
+This is targeted monitoring, not an intrusion-detection engine or a guarantee
+of delivery.
+
 ### SMART Monitoring (smartd)
 
 **Module:** `monitoring/smartd.nix`

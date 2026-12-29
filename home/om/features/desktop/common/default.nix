@@ -9,6 +9,7 @@
     ./keyring.nix
     ./kitty.nix
     ./qutebrowser.nix
+    ./security-alerts.nix
     ./terminal-desktop-entries.nix
     ./zellij-helpers.nix
     ./pavucontrol.nix
